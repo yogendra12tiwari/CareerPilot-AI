@@ -1,0 +1,41 @@
+Python
+SQL
+Machine Learning
+Deep Learning
+Artificial Intelligence
+Data Science
+Pandas
+NumPy
+Matplotlib
+Seaborn
+Scikit-learn
+TensorFlow
+PyTorch
+OpenCV
+NLP
+LLM
+GenAI
+FastAPI
+Flask
+Django
+Git
+GitHub
+Docker
+Kubernetes
+Linux
+AWS
+Azure
+GCP
+Power BI
+Excel
+Tableau
+Java
+C++
+JavaScript
+React
+HTML
+CSS
+MongoDB
+MySQL
+PostgreSQL
+SQLite
