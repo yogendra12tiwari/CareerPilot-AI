@@ -5,15 +5,22 @@ from utils.parser import extract_text_from_pdf
 from utils.skill_extractor import extract_skills
 from utils.resume_scorer import calculate_resume_score
 from utils.skill_gap import find_skill_gap
+from utils.roadmap_generator import generate_roadmap
+from utils.project_recommender import recommend_projects
 from models.predict import predict_role
 
 # --------------------------------------------------
-# Page Title
+# Page Configuration
 # --------------------------------------------------
 
-st.title("📄 Resume Analyzer")
+st.set_page_config(
+    page_title="Resume Analyzer",
+    page_icon="📄",
+    layout="wide"
+)
 
-st.write("Upload your resume to analyze skills, score your resume, and predict your career role.")
+st.title("📄 Resume Analyzer")
+st.write("Upload your resume and get an AI-powered career analysis.")
 
 st.markdown("---")
 
@@ -32,7 +39,6 @@ uploaded_file = st.file_uploader(
 
 if uploaded_file is not None:
 
-    # Save Resume
     save_path = os.path.join(
         "data",
         "resumes",
@@ -44,100 +50,121 @@ if uploaded_file is not None:
 
     st.success("✅ Resume Uploaded Successfully!")
 
+    # --------------------------------------------------
     # Extract Resume Text
+    # --------------------------------------------------
+
     text = extract_text_from_pdf(save_path)
 
-    # Extract Skills
+    # --------------------------------------------------
+    # Skill Extraction
+    # --------------------------------------------------
+
     skills = extract_skills(text)
 
+    # --------------------------------------------------
     # Resume Score
+    # --------------------------------------------------
+
     score, suggestions = calculate_resume_score(
         text,
         skills
     )
 
+    # --------------------------------------------------
     # Career Prediction
+    # --------------------------------------------------
+
     skills_text = " ".join(skills)
 
     predicted_role, confidence = predict_role(skills_text)
 
+    # --------------------------------------------------
     # Skill Gap Analysis
+    # --------------------------------------------------
+
     matched_skills, missing_skills = find_skill_gap(
         predicted_role,
         skills
     )
 
+    # --------------------------------------------------
+    # Learning Roadmap
+    # --------------------------------------------------
+
+    roadmap = generate_roadmap(predicted_role)
+
+    # --------------------------------------------------
+    # Project Recommendation
+    # --------------------------------------------------
+
+    projects = recommend_projects(predicted_role)
+
     # ==================================================
-    # Resume Score
+    # TOP DASHBOARD
     # ==================================================
 
-    st.markdown("## 📊 Resume Score")
+    col1, col2, col3 = st.columns(3)
+
+    with col1:
+        st.metric(
+            "📊 Resume Score",
+            f"{score}/100"
+        )
+
+    with col2:
+        st.metric(
+            "🤖 Predicted Role",
+            predicted_role
+        )
+
+    with col3:
+        st.metric(
+            "🎯 Confidence",
+            f"{confidence*100:.2f}%"
+        )
 
     st.progress(score / 100)
 
-    st.metric(
-        "Overall Score",
-        f"{score}/100"
-    )
+    st.markdown("---")
+
+    # ==================================================
+    # SKILLS
+    # ==================================================
+
+    left, right = st.columns(2)
+
+    with left:
+
+        st.subheader("✅ Matching Skills")
+
+        if matched_skills:
+
+            for skill in matched_skills:
+                st.success(skill)
+
+        else:
+            st.info("No matching skills found.")
+
+    with right:
+
+        st.subheader("❌ Missing Skills")
+
+        if missing_skills:
+
+            for skill in missing_skills:
+                st.error(skill)
+
+        else:
+            st.success("No missing skills!")
 
     st.markdown("---")
 
     # ==================================================
-    # Career Prediction
+    # DETECTED SKILLS
     # ==================================================
 
-    st.markdown("## 🤖 Career Prediction")
-
-    st.success(predicted_role)
-
-    st.metric(
-        "Prediction Confidence",
-        f"{confidence * 100:.2f}%"
-    )
-
-    st.markdown("---")
-
-    # ==================================================
-    # Matching Skills
-    # ==================================================
-
-    st.markdown("## ✅ Matching Skills")
-
-    if matched_skills:
-
-        cols = st.columns(4)
-
-        for index, skill in enumerate(matched_skills):
-            cols[index % 4].success(skill)
-
-    else:
-        st.info("No matching skills found.")
-
-    st.markdown("---")
-
-    # ==================================================
-    # Missing Skills
-    # ==================================================
-
-    st.markdown("## ❌ Missing Skills")
-
-    if missing_skills:
-
-        cols = st.columns(4)
-
-        for index, skill in enumerate(missing_skills):
-            cols[index % 4].error(skill)
-
-    else:
-        st.success("Excellent! You already have all required skills.")
-
-    st.markdown("---")
-
-    # ==================================================
-    # All Skills Detected
-    # ==================================================
-
-    st.markdown("## 🎯 Skills Detected")
+    st.subheader("🎯 Detected Skills")
 
     if skills:
 
@@ -147,15 +174,54 @@ if uploaded_file is not None:
             cols[index % 4].success(skill)
 
     else:
+
         st.warning("No skills detected.")
 
     st.markdown("---")
 
     # ==================================================
-    # Resume Improvement Suggestions
+    # LEARNING ROADMAP
     # ==================================================
 
-    st.markdown("## 💡 Resume Suggestions")
+    st.subheader("📚 Personalized Learning Roadmap")
+
+    for week, topic in enumerate(roadmap, start=1):
+        st.info(f"Week {week}: {topic}")
+
+    st.markdown("---")
+
+    # ==================================================
+    # PROJECT RECOMMENDATIONS
+    # ==================================================
+
+    st.subheader("🚀 Recommended Projects")
+
+    if projects:
+
+        for project in projects:
+
+            with st.expander(project["title"]):
+
+                st.write(f"**Difficulty:** {project['difficulty']}")
+
+                st.write(f"**Duration:** {project['duration']}")
+
+                st.write(
+                    "**Skills Required:** " +
+                    ", ".join(project["skills"])
+                )
+
+    else:
+
+        st.info("No recommendations available.")
+
+    st.markdown("---")
+
+    # ==================================================
+    # RESUME SUGGESTIONS
+    # ==================================================
+
+    st.subheader("💡 Resume Suggestions")
 
     if suggestions:
 
@@ -163,18 +229,19 @@ if uploaded_file is not None:
             st.warning(suggestion)
 
     else:
-        st.success("Excellent Resume! No major improvements required.")
+
+        st.success("Excellent Resume!")
 
     st.markdown("---")
 
     # ==================================================
-    # Resume Preview
+    # RESUME PREVIEW
     # ==================================================
 
-    with st.expander("📄 View Extracted Resume Text"):
+    with st.expander("📄 View Extracted Resume"):
 
         st.text_area(
             "Resume Text",
             text,
-            height=350
+            height=400
         )
