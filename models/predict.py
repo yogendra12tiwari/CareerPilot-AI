@@ -1,16 +1,28 @@
 import joblib
 
-# Load model only once
-model = joblib.load("saved_models/career_model.pkl")
-vectorizer = joblib.load("saved_models/vectorizer.pkl")
+model = joblib.load(
+    "saved_models/career_model.pkl"
+)
+
+vectorizer = joblib.load(
+    "saved_models/vectorizer.pkl"
+)
 
 
-def predict_role(skills_text):
+def predict_role(text):
 
-    vector = vectorizer.transform([skills_text])
+    features = vectorizer.transform([text])
 
-    prediction = model.predict(vector)[0]
+    role = model.predict(features)[0]
 
-    probability = model.predict_proba(vector).max()
+    confidence = 0.95
 
-    return prediction, probability
+    if hasattr(model, "predict_proba"):
+
+        confidence = max(
+
+            model.predict_proba(features)[0]
+
+        )
+
+    return role, confidence

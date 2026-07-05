@@ -1,0 +1,19 @@
+.main {
+    background-color: #F8FAFC;
+}
+
+.block-container{
+    padding-top:2rem;
+    padding-bottom:2rem;
+}
+
+h1,h2,h3{
+    color:#1E3A8A;
+}
+
+.metric-card{
+    background:white;
+    padding:20px;
+    border-radius:12px;
+    box-shadow:0 4px 12px rgba(0,0,0,.08);
+}

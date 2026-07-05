@@ -1,0 +1,78 @@
+[
+    {
+        "resume_score": 75,
+        "career_score": 66,
+        "predicted_role": "Data Scientist",
+        "confidence": 0.8311555491958831,
+        "skills": [
+            "AWS",
+            "Artificial Intelligence",
+            "Azure",
+            "Data Science",
+            "Deep Learning",
+            "Docker",
+            "Excel",
+            "FastAPI",
+            "Flask",
+            "GCP",
+            "GenAI",
+            "Git",
+            "GitHub",
+            "LLM",
+            "Machine Learning",
+            "Matplotlib",
+            "NLP",
+            "NumPy",
+            "OpenCV",
+            "Pandas",
+            "PyTorch",
+            "Python",
+            "SQL",
+            "Scikit-learn",
+            "Seaborn",
+            "TensorFlow"
+        ],
+        "missing_skills": [
+            "Statistics",
+            "Power BI"
+        ]
+    },
+    {
+        "resume_score": 50,
+        "career_score": 58,
+        "predicted_role": "Data Scientist",
+        "confidence": 0.9107659916132032,
+        "skills": [
+            "AWS",
+            "Artificial Intelligence",
+            "Azure",
+            "Data Science",
+            "Deep Learning",
+            "Docker",
+            "Excel",
+            "FastAPI",
+            "Flask",
+            "GCP",
+            "GenAI",
+            "Git",
+            "GitHub",
+            "LLM",
+            "Machine Learning",
+            "Matplotlib",
+            "NLP",
+            "NumPy",
+            "OpenCV",
+            "Pandas",
+            "Power BI",
+            "PyTorch",
+            "Python",
+            "SQL",
+            "Scikit-learn",
+            "Seaborn",
+            "TensorFlow"
+        ],
+        "missing_skills": [
+            "Statistics"
+        ]
+    }
+]
